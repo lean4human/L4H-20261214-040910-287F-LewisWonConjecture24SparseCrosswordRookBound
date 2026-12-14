@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-040910-287F-LewisWonConjecture24SparseCrosswordRookBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b8e3235653fa1c9b6a6bf712d13236434c045bcc23a12392c60e5e96ab1bb311",
+      "source": {
+        "revision": "3aa83a1339b6e4ce33d1afbea54c003f020a023b",
+        "path": "README.md",
+        "sha256": "64a4b0414b8d6022b71346fdad4579dca279b5dcf3b8673a356f98b79a2fed4e",
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "Section Two, Conjecture Two dot Four, printed page Six.",
+        "prior_credit": "Joel Brewster Lewis and Robert Won proposed both clauses in the cited preprint. The cited Trureturing theorem proves the eventual upper bound and gives a centered diagonal family attaining the bound asymptotically with the number of black squares tending to infinity."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k=k(n)$ be a sequence of nonnegative integers with $k(n)=o(n)$. Show that for all sufficiently large $n$, every $n\\times n$ crossword grid $G$ with exactly $k(n)$ black squares satisfies\n$$\n|\\operatorname{RP}(G)|\\le B(n,k(n)),\\qquad B(n,k)=\\frac{n^{4k}}{2^{4k}}(n-3k)!.\n$$\nShow also that there is a sequence of $n\\times n$ grids $(G_n)$ whose black-square counts $k(n)$ satisfy $k(n)=o(n)$ and for which\n$$\n\\frac{|\\operatorname{RP}(G_n)|}{B(n,k(n))}\\longrightarrow 1\\qquad(n\\to\\infty).\n$$",
+          "title": "Lewis–Won Conjecture 2.4 on complete rook placements in crossword grids with few black squares",
+          "value": "The conjecture identifies a sharp asymptotic scale for the largest number of perfect matchings in the word intersection graphs of crossword grids with few black squares."
+        },
+        "zh": {
+          "statement": "任取满足 $k(n)=o(n)$ 的非负整数序列 $k=k(n)$。证明对所有充分大的 $n$，每个恰有 $k(n)$ 个黑格的 $n\\times n$ 填字网格 $G$ 都满足\n$$\n|\\operatorname{RP}(G)|\\le B(n,k(n)),\\qquad B(n,k)=\\frac{n^{4k}}{2^{4k}}(n-3k)!.\n$$\n再证明存在一列 $n\\times n$ 网格 $(G_n)$，其黑格数 $k(n)$ 满足 $k(n)=o(n)$，且\n$$\n\\frac{|\\operatorname{RP}(G_n)|}{B(n,k(n))}\\longrightarrow 1\\qquad(n\\to\\infty).\n$$",
+          "title": "Lewis–Won 猜想 2.4：黑格稀少的填字网格上完全车放置数的上界",
+          "value": "这个猜想确定了黑格稀少时填字网格词段相交图中完美匹配最大数的渐近尺度。"
+        }
+      }
+    }
+  }
 }
