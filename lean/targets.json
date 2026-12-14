@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b8e3235653fa1c9b6a6bf712d13236434c045bcc23a12392c60e5e96ab1bb311",
-      "source": {
-        "revision": "3aa83a1339b6e4ce33d1afbea54c003f020a023b",
-        "path": "README.md",
-        "sha256": "64a4b0414b8d6022b71346fdad4579dca279b5dcf3b8673a356f98b79a2fed4e",
-        "authors": [
-          "Joel Brewster Lewis",
-          "Robert Won"
-        ],
-        "locator": "Section Two, Conjecture Two dot Four, printed page Six.",
-        "prior_credit": "Joel Brewster Lewis and Robert Won proposed both clauses in the cited preprint. The cited Trureturing theorem proves the eventual upper bound and gives a centered diagonal family attaining the bound asymptotically with the number of black squares tending to infinity."
-      },
       "reading": {
         "en": {
           "statement": "Let $k=k(n)$ be a sequence of nonnegative integers with $k(n)=o(n)$. Show that for all sufficiently large $n$, every $n\\times n$ crossword grid $G$ with exactly $k(n)$ black squares satisfies\n$$\n|\\operatorname{RP}(G)|\\le B(n,k(n)),\\qquad B(n,k)=\\frac{n^{4k}}{2^{4k}}(n-3k)!.\n$$\nShow also that there is a sequence of $n\\times n$ grids $(G_n)$ whose black-square counts $k(n)$ satisfy $k(n)=o(n)$ and for which\n$$\n\\frac{|\\operatorname{RP}(G_n)|}{B(n,k(n))}\\longrightarrow 1\\qquad(n\\to\\infty).\n$$",
@@ -36,7 +23,44 @@
           "title": "Lewis–Won 猜想 2.4：黑格稀少的填字网格上完全车放置数的上界",
           "value": "这个猜想确定了黑格稀少时填字网格词段相交图中完美匹配最大数的渐近尺度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Order zero admits the unique empty placement. An all white board has factorial many placements. Sparsity eventually makes the factorial argument nonnegative and the scale positive. Finite initial values have no effect on the asymptotic statements.",
+        "correspondence": {
+          "conclusion": "Every board of the prescribed count eventually obeys the stated upper bound. A sparse family attains a limiting ratio of one relative to that same bound.",
+          "correspondence": "The two Lean conjuncts follow the source order. The power of half the side length with exponent four times the black count equals the source fraction, and the factorial argument agrees on the eventual range.",
+          "definitions": "White cells determine a square board. Its words are maximal horizontal and vertical white runs. Complete placements meet each word exactly once and are counted by the filtered powerset.",
+          "hypotheses": "An arbitrary natural valued black count sequence is little o of the side length in the reals. A witness family has a sparse black count sequence matched exactly at every index.",
+          "reviewer": "site-review-eGBHoRuvPjCXp_yKV9Zs6hr_aBjvGGHbBSkBkst5y08",
+          "scope": "The source and Lean cover arbitrary black and white square boards and the two clauses of Conjecture Two dot Four. The finite maximization, density and permutation questions have separate source coordinates.",
+          "source_statement": "Section Two of the first version states an upper bound for sublinear black counts and says that some grid family attains it asymptotically."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite sets, factorial, real powers, little o and limits. The fixed preprint supplies the definitions and both claims. The cited Trureturing declaration supplies the formal proof.",
+        "domains": "Side length and black count are natural numbers. Board cells have two bounded coordinates. The bound, ratios and asymptotic comparisons use real numbers.",
+        "evidence": {
+          "audit_sha256": "86d90eda8ee53c7f52fcc0baee064d348f133d1db59f0a6a6ae4f021fd4d28c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b52f4b907def74746b661f74c7d9da914b53614c5014c9a7f4874ba716fc5456"
+        },
+        "nonvacuity": "A sparse sequence eventually prescribes a black count between zero and the board area, so the exact count is realizable on the tail. Attainment requires an explicit family with a ratio limit of one.",
+        "preparer": "site-publication-3aa83a1339b6e4ce33d1afbea54c003f020a023b",
+        "reviewer": "site-review-eGBHoRuvPjCXp_yKV9Zs6hr_aBjvGGHbBSkBkst5y08",
+        "source_sha256": "64a4b0414b8d6022b71346fdad4579dca279b5dcf3b8673a356f98b79a2fed4e",
+        "target_digest": "b8e3235653fa1c9b6a6bf712d13236434c045bcc23a12392c60e5e96ab1bb311"
+      },
+      "source": {
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "Section Two, Conjecture Two dot Four, printed page Six.",
+        "path": "README.md",
+        "prior_credit": "Joel Brewster Lewis and Robert Won proposed both clauses in the cited preprint. The cited Trureturing theorem proves the eventual upper bound and gives a centered diagonal family attaining the bound asymptotically with the number of black squares tending to infinity.",
+        "revision": "3aa83a1339b6e4ce33d1afbea54c003f020a023b",
+        "sha256": "64a4b0414b8d6022b71346fdad4579dca279b5dcf3b8673a356f98b79a2fed4e"
+      },
+      "state": "ready",
+      "target_digest": "b8e3235653fa1c9b6a6bf712d13236434c045bcc23a12392c60e5e96ab1bb311"
     }
   }
 }

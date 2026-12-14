@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k=k(n)$ be a sequence of nonnegative integers with $k(n)=o(n)$. Show that for all sufficiently large $n$, every $n\\times n$ crossword grid $G$ with exactly $k(n)$ black squares satisfies\n$$\n|\\operatorname{RP}(G)|\\le B(n,k(n)),\\qquad B(n,k)=\\frac{n^{4k}}{2^{4k}}(n-3k)!.\n$$",
+      "id": "eventual-upper-bound",
+      "lean_fragment": "  (∀ K : ℕ → ℕ, (fun n => (K n : ℝ)) =o[atTop] (fun n => (n : ℝ)) →\n    ∀ᶠ n in atTop, ∀ white : Finset (LewisWonCrosswordCell n),\n      lewisWonBlackCount white = K n → (lewisWonRookCount white : ℝ) ≤ lewisWonScale n (K n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show also that there is a sequence of $n\\times n$ grids $(G_n)$ whose black-square counts $k(n)$ satisfy $k(n)=o(n)$ and for which\n$$\n\\frac{|\\operatorname{RP}(G_n)|}{B(n,k(n))}\\longrightarrow 1\\qquad(n\\to\\infty).\n$$",
+      "id": "asymptotic-attainment",
+      "lean_fragment": "  (∃ (K : ℕ → ℕ) (G : (n : ℕ) → Finset (LewisWonCrosswordCell n)),\n    (fun n => (K n : ℝ)) =o[atTop] (fun n => (n : ℝ)) ∧\n    (∀ n, lewisWonBlackCount (G n) = K n) ∧\n    Tendsto (fun n => (lewisWonRookCount (G n) : ℝ) / lewisWonScale n (K n)) atTop (𝓝 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3aa83a1339b6e4ce33d1afbea54c003f020a023b",
+  "reading": {
+    "en": {
+      "contribution": "For every sublinear sequence of black counts, all boards of the prescribed count eventually satisfy the stated upper bound. The bound multiplies a power of half the side length by a factorial. The exponent is four times the black count and the factorial argument is the side length minus three times that count. For some sparse family the ratio of its count to this bound tends to one.",
+      "credit": "Joel Brewster Lewis and Robert Won posed both clauses in their first arXiv version of Non-attacking rook placements on crossword grids. The cited Trureturing theorem proves the bound and supplies a centered diagonal family whose black count tends to infinity.",
+      "motivation": "When a crossword grid has few black squares compared with its side length, the number of complete rook placements measures how dividing rows and columns into words affects the number of perfect matchings in the word intersection graph.",
+      "statement": "Let $k=k(n)$ be a sequence of nonnegative integers with $k(n)=o(n)$. Show that for all sufficiently large $n$, every $n\\times n$ crossword grid $G$ with exactly $k(n)$ black squares satisfies\n$$\n|\\operatorname{RP}(G)|\\le B(n,k(n)),\\qquad B(n,k)=\\frac{n^{4k}}{2^{4k}}(n-3k)!.\n$$\nShow also that there is a sequence of $n\\times n$ grids $(G_n)$ whose black-square counts $k(n)$ satisfy $k(n)=o(n)$ and for which\n$$\n\\frac{|\\operatorname{RP}(G_n)|}{B(n,k(n))}\\longrightarrow 1\\qquad(n\\to\\infty).\n$$",
+      "title": "Lewis–Won Conjecture 2.4 on complete rook placements in crossword grids with few black squares"
+    },
+    "zh": {
+      "contribution": "对黑格数相对于边长次线性增长的任意序列，猜想给出了所有具有指定黑格数的网格最终满足的计数上界。上界为边长一半的幂乘以阶乘，指数为黑格数的四倍，阶乘的自变量为边长减去黑格数的三倍。存在一列这样的网格，其完全车放置计数与上界的比值趋于一。",
+      "credit": "Joel Brewster Lewis 和 Robert Won 在《填字网格上的非互攻车放置》第一版预印本中提出了两条猜想。所引 Trureturing 定理证明了上界，并给出黑格数趋于无穷的居中对角线网格族。",
+      "motivation": "当黑格数相对于边长次线性增长时，完全车放置的计数反映行和列被分成词段后，词段相交图的完美匹配总数如何变化。",
+      "statement": "任取满足 $k(n)=o(n)$ 的非负整数序列 $k=k(n)$。证明对所有充分大的 $n$，每个恰有 $k(n)$ 个黑格的 $n\\times n$ 填字网格 $G$ 都满足\n$$\n|\\operatorname{RP}(G)|\\le B(n,k(n)),\\qquad B(n,k)=\\frac{n^{4k}}{2^{4k}}(n-3k)!.\n$$\n再证明存在一列 $n\\times n$ 网格 $(G_n)$，其黑格数 $k(n)$ 满足 $k(n)=o(n)$，且\n$$\n\\frac{|\\operatorname{RP}(G_n)|}{B(n,k(n))}\\longrightarrow 1\\qquad(n\\to\\infty).\n$$",
+      "title": "Lewis–Won 猜想 2.4：黑格稀少的填字网格上完全车放置数的上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-040910-287F-LewisWonConjecture24SparseCrosswordRookBound",
+  "review_scope": {
+    "boundary_cases": "Order zero admits the unique empty placement. An all white board has factorial many placements. Sparsity eventually makes the factorial argument nonnegative and the scale positive. Finite initial values have no effect on the asymptotic statements.",
+    "correspondence": {
+      "conclusion": "Every board of the prescribed count eventually obeys the stated upper bound. A sparse family attains a limiting ratio of one relative to that same bound.",
+      "correspondence": "The two Lean conjuncts follow the source order. The power of half the side length with exponent four times the black count equals the source fraction, and the factorial argument agrees on the eventual range.",
+      "definitions": "White cells determine a square board. Its words are maximal horizontal and vertical white runs. Complete placements meet each word exactly once and are counted by the filtered powerset.",
+      "hypotheses": "An arbitrary natural valued black count sequence is little o of the side length in the reals. A witness family has a sparse black count sequence matched exactly at every index.",
+      "reviewer": "site-review-eGBHoRuvPjCXp_yKV9Zs6hr_aBjvGGHbBSkBkst5y08",
+      "scope": "The source and Lean cover arbitrary black and white square boards and the two clauses of Conjecture Two dot Four. The finite maximization, density and permutation questions have separate source coordinates.",
+      "source_statement": "Section Two of the first version states an upper bound for sublinear black counts and says that some grid family attains it asymptotically."
+    },
+    "dependencies": "The frozen target uses Mathlib for finite sets, factorial, real powers, little o and limits. The fixed preprint supplies the definitions and both claims. The cited Trureturing declaration supplies the formal proof.",
+    "domains": "Side length and black count are natural numbers. Board cells have two bounded coordinates. The bound, ratios and asymptotic comparisons use real numbers.",
+    "nonvacuity": "A sparse sequence eventually prescribes a black count between zero and the board area, so the exact count is realizable on the tail. Attainment requires an explicit family with a ratio limit of one.",
+    "preparer": "site-publication-3aa83a1339b6e4ce33d1afbea54c003f020a023b",
+    "reviewer": "site-review-eGBHoRuvPjCXp_yKV9Zs6hr_aBjvGGHbBSkBkst5y08",
+    "source_sha256": "64a4b0414b8d6022b71346fdad4579dca279b5dcf3b8673a356f98b79a2fed4e",
+    "target_digest": "b8e3235653fa1c9b6a6bf712d13236434c045bcc23a12392c60e5e96ab1bb311"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joel Brewster Lewis",
+      "Robert Won"
+    ],
+    "locator": "Section Two, Conjecture Two dot Four, printed page Six.",
+    "path": "README.md",
+    "prior_credit": "Joel Brewster Lewis and Robert Won proposed both clauses in the cited preprint. The cited Trureturing theorem proves the eventual upper bound and gives a centered diagonal family attaining the bound asymptotically with the number of black squares tending to infinity.",
+    "revision": "3aa83a1339b6e4ce33d1afbea54c003f020a023b",
+    "sha256": "64a4b0414b8d6022b71346fdad4579dca279b5dcf3b8673a356f98b79a2fed4e"
+  },
+  "source_digest": "64a4b0414b8d6022b71346fdad4579dca279b5dcf3b8673a356f98b79a2fed4e",
+  "sources": {
+    "README.md": {
+      "sha256": "64a4b0414b8d6022b71346fdad4579dca279b5dcf3b8673a356f98b79a2fed4e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Asymptotics\nopen scoped Topology\n\nabbrev LewisWonCrosswordCell (n : ℕ) := Fin n × Fin n\n\ndef lewisWonSameAcross {n : ℕ} (white : Finset (LewisWonCrosswordCell n))\n    (a b : LewisWonCrosswordCell n) : Prop :=\n  a.1 = b.1 ∧ ∀ j : Fin n, min a.2 b.2 ≤ j → j ≤ max a.2 b.2 → (a.1, j) ∈ white\n\ndef lewisWonSameDown {n : ℕ} (white : Finset (LewisWonCrosswordCell n))\n    (a b : LewisWonCrosswordCell n) : Prop :=\n  a.2 = b.2 ∧ ∀ i : Fin n, min a.1 b.1 ≤ i → i ≤ max a.1 b.1 → (i, a.2) ∈ white\n\ndef lewisWonCompletePlacement {n : ℕ} (white rooks : Finset (LewisWonCrosswordCell n)) : Prop :=\n  rooks ⊆ white ∧\n    (∀ a ∈ rooks, ∀ b ∈ rooks, a ≠ b →\n      ¬ lewisWonSameAcross white a b ∧ ¬ lewisWonSameDown white a b) ∧\n    ∀ a ∈ white,\n      (∃ b ∈ rooks, lewisWonSameAcross white a b) ∧ (∃ b ∈ rooks, lewisWonSameDown white a b)\n\nopen Classical in\nnoncomputable def lewisWonRookCount {n : ℕ} (white : Finset (LewisWonCrosswordCell n)) : ℕ :=\n  (white.powerset.filter (fun rooks => lewisWonCompletePlacement white rooks)).card\n\ndef lewisWonBlackCount {n : ℕ} (white : Finset (LewisWonCrosswordCell n)) : ℕ :=\n  n * n - white.card\n\nnoncomputable def lewisWonScale (n k : ℕ) : ℝ :=\n  ((n : ℝ) / 2) ^ (4 * k) * (Nat.factorial (n - 3 * k) : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  (∀ K : ℕ → ℕ, (fun n => (K n : ℝ)) =o[atTop] (fun n => (n : ℝ)) →\n    ∀ᶠ n in atTop, ∀ white : Finset (LewisWonCrosswordCell n),\n      lewisWonBlackCount white = K n → (lewisWonRookCount white : ℝ) ≤ lewisWonScale n (K n)) ∧\n  (∃ (K : ℕ → ℕ) (G : (n : ℕ) → Finset (LewisWonCrosswordCell n)),\n    (fun n => (K n : ℝ)) =o[atTop] (fun n => (n : ℝ)) ∧\n    (∀ n, lewisWonBlackCount (G n) = K n) ∧\n    Tendsto (fun n => (lewisWonRookCount (G n) : ℝ) / lewisWonScale n (K n)) atTop (𝓝 1))\n",
+    "state": "preparing",
+    "target_digest": "b8e3235653fa1c9b6a6bf712d13236434c045bcc23a12392c60e5e96ab1bb311"
+  },
+  "target_id": "proposition"
+}

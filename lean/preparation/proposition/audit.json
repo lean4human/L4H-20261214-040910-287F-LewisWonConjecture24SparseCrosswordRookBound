@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The factorial argument agrees with ordinary subtraction on the eventual sparse range. The grid can have adjacent or boundary black squares. The zero black count gives the factorial scale.",
+      "clause": "eventual-upper-bound",
+      "conclusion": "The real cast of the placement count is at most half the side length to the power four times the black count, multiplied by the factorial of the side length minus three times the black count.",
+      "definitions": "The inclusive white interval in a common row or column is equivalent to membership in one maximal word. Pairwise exclusion and per-cell coverage impose exactly one rook per word. The filtered powerset counts each such placement once.",
+      "dependencies": "The word, placement and count definitions are on printed page three and the conjectured upper inequality is on page six. Mathlib supplies the asymptotic predicates.",
+      "hypotheses": "Each grid is square and has precisely the sequence value of black cells, counted as the number of cells minus the white cardinality. The ratio of the black count to the side length tends to zero.",
+      "nonvacuity": "The prescribed count is eventually within the board capacity by sparsity, so the class of boards with exactly that count is eventually nonempty.",
+      "quantifiers": "The target quantifies over each natural valued black count sequence before the sparsity premise. The eventual threshold can depend on that sequence and is uniform across all boards at each order.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won proposed the universal bound. The fixed Trureturing theorem proves it for all grids in the specified eventually sparse family of count constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For sufficiently large orders the factorial argument is nonnegative and the reference count is positive. The empty board and other finite initial indices have no effect on the limit.",
+      "clause": "asymptotic-attainment",
+      "conclusion": "The real quotient of the actual count by the reference scale tends to one as the side length grows, expressing asymptotic attainment.",
+      "definitions": "The numerator uses the same complete rook placement count as the upper clause. The denominator uses the same reference scale, and the board subscript denotes its order.",
+      "dependencies": "The proof obligation uses the placement definitions on page three and the common scale and attainment sentence on page six. Mathlib expresses the real ratio limit.",
+      "hypotheses": "The witness sequence is sublinear in the side length in the real little o sense. Each chosen board has exactly its specified black count. The source leaves divergence of the black count optional.",
+      "nonvacuity": "The target requires a family with the stated counts and a prescribed ratio limit. The fixed upstream theorem gives a centered diagonal family whose black counts even tend to infinity.",
+      "quantifiers": "The phrase for some grid becomes an existential black count sequence and an existential dependent family of boards. The count equality is asserted at every index and one limit is asserted for the family.",
+      "scope_and_credit": "Lewis and Won proposed the attainment assertion. The cited Trureturing theorem constructs a witness and also establishes a square root threshold and quantitative estimates beyond the two printed clauses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b52f4b907def74746b661f74c7d9da914b53614c5014c9a7f4874ba716fc5456",
+  "repository": "lean4human/L4H-20261214-040910-287F-LewisWonConjecture24SparseCrosswordRookBound",
+  "reviewer_operation": "site-review-eGBHoRuvPjCXp_yKV9Zs6hr_aBjvGGHbBSkBkst5y08",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Two dot Four on printed page six contains an upper inequality for sublinear black counts and an asymptotic attainment assertion. The frozen manuscript records both in order and the Lean proposition splits them into two conjuncts. The definitions on printed page three supply the boards and placement count. The finite maximum and other questions are separately stated in the source.",
+  "source_digest": "64a4b0414b8d6022b71346fdad4579dca279b5dcf3b8673a356f98b79a2fed4e",
+  "target_id": "proposition"
+}
