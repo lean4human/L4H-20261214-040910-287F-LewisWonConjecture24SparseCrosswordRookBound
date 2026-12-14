@@ -10,15 +10,11 @@ private theorem lewisWonRookCount_eq {n : ℕ} (white : Finset (LewisWonCrosswor
 
 private theorem lewisWonBlackCount_eq {n : ℕ} (white : Finset (LewisWonCrosswordCell n)) :
     lewisWonBlackCount white = blackCount white := by
-  first
-  | rfl
-  | simp [lewisWonBlackCount, blackCount, Finset.card_sdiff, Finset.subset_univ,
-      Fintype.card_prod, pow_two]
+  unfold lewisWonBlackCount blackCount
+  simp only [Finset.compl_eq_univ_sdiff, Finset.filter_notMem_eq_sdiff,
+    Finset.card_univ_sdiff, Fintype.card_prod, Fintype.card_fin]
 
-private theorem lewisWonScale_eq (n k : ℕ) : lewisWonScale n k = centeredScale n k := by
-  first
-  | rfl
-  | simp [lewisWonScale, centeredScale, div_pow, mul_comm, mul_left_comm, mul_assoc]
+private theorem lewisWonScale_eq (n k : ℕ) : lewisWonScale n k = centeredScale n k := rfl
 
 theorem wishpool_solution : wishpool_target_prop := by
   obtain ⟨_, _, sparse, _, witness⟩ :=
